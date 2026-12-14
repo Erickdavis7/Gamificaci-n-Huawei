@@ -34,7 +34,7 @@ header p{margin:6px 0 0;color:#cfcfcf;max-width:60ch}
   <div class="hw">
     <div>
       <h1>Concéntrese GT 6</h1>
-      <p>Encuentra las 8 parejas con los beneficios del GT 6 Series: las dos cartas de una pareja tienen la misma imagen, una con la pista y otra con la respuesta. Al acertar, verás un consejo de venta.</p>
+      <p>Encuentra las 8 parejas de beneficios del GT 6 Series. Cada pareja tiene la misma imagen: una carta con la pista y otra con la respuesta.</p>
     </div>
     <div class="modes" role="group" aria-label="Modo de juego">
       <button id="m1" aria-pressed="true">Individual</button>
@@ -58,13 +58,13 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
 .board{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:820px}
 .board .c{width:calc((100% - 42px)/4)}
-@media(max-width:700px){.board{gap:10px}.board .c{width:calc((100% - 20px)/3);aspect-ratio:3/4}.pic{height:38%}.fr{padding:6px;gap:4px}.fr i{font-size:11px}.tx{font-size:14px}.fr.a .tx{font-size:15px}}
+
 .c{aspect-ratio:4/5;perspective:800px;border:0;padding:0;background:none}
 .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
 .c.up .in,.c.ok .in{transform:rotateY(180deg)}
 .fa{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
 .bk{background:var(--blk);color:#fff;border:3px solid var(--blk);flex-direction:column;gap:4px}
-.bk .f{font-size:clamp(24px,4vw,40px);color:var(--red)}
+.bk .f{font-size:clamp(24px,4vw,40px);font-weight:800;color:var(--red)}
 .bk small{font-size:12px;color:#bbb;letter-spacing:.02em}
 .c:hover .bk{border-color:var(--red)}
 .fr{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);font-size:clamp(13px,1.45vw,16px);line-height:1.25;font-weight:600;flex-direction:column;gap:6px}
@@ -75,6 +75,20 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 .fr.a .pic svg{color:var(--red)}
 .tx{font-size:clamp(14px,1.9vw,19px);line-height:1.2}
 .fr.a .tx{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(16px,2.4vw,26px)}
+@media(max-width:700px){
+ .board{gap:7px}.board .c{width:calc((100% - 21px)/4);aspect-ratio:4/5}
+ .fa{border-radius:12px}.bk{border-width:2px}.bk .f{font-size:20px}.bk small{font-size:10px}
+ .board .c{aspect-ratio:3/4}.fr{padding:6px 3px;gap:5px;border-width:2px}.fr i{display:none}.pic{height:36%}
+ .tx{font-size:12px;line-height:1.15}.fr.a .tx{font-size:12.5px}
+ p.legend{display:block}
+ .hw{padding:14px 16px 12px;gap:10px}header h1{font-size:28px}header p{font-size:14px;margin-top:4px}
+ .modes button{min-height:40px;padding:0 14px;font-size:14px}
+ main{padding:12px}.bar{gap:6px;margin-bottom:10px;flex-wrap:nowrap}
+ .st{padding:6px 10px;border-radius:10px;gap:5px;flex-direction:column;align-items:flex-start;gap:0}.st b{font-size:18px;line-height:1.2}.st span{font-size:11px}
+ .bar .sp{display:none}.btn{min-height:44px;padding:0 12px;font-size:14px;margin-left:auto}
+ aside{padding:16px}#tip{min-height:0}
+}
+@media(max-width:380px){.fr.a .tx{font-size:11.5px}.tx{font-size:11.5px}}
 .fr.a{background:var(--redt);border-color:#f3c4c6}
 .fr.a i{color:var(--red)}
 .c.ok .fr{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
@@ -90,6 +104,9 @@ aside h2{margin:0 0 6px;font-size:20px}
 #log li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
 #log li b{color:var(--red)}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
+.legend{display:none;margin:10px 0 0;font-size:13px;color:var(--mut);text-align:center}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 4px 0 10px;border:2px solid var(--line);background:var(--card)}
+.legend b.r{background:var(--redt);border-color:#f3c4c6}
 #toast{position:fixed;left:12px;right:12px;bottom:12px;background:var(--blk);color:#fff;border-left:0;border-top:5px solid var(--red);border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;z-index:5}
 #toast.show{opacity:1;transform:none}
 #toast .k{color:#ff4a52;font-weight:700}
@@ -106,7 +123,7 @@ aside h2{margin:0 0 6px;font-size:20px}
     <button class="btn" id="restart">Nuevo juego</button>
   </div>
   <div class="wrap">
-    <div class="board" id="board" aria-label="Tablero de cartas"></div>
+    <div><div class="board" id="board" aria-label="Tablero de cartas"></div><p class="legend"><b></b>Carta blanca: pista <b class="r"></b>Carta roja: respuesta</p></div>
     <aside aria-live="polite">
       <h2>Consejo de venta</h2>
       <div id="tip">Encuentra tu primera pareja para ver el consejo.</div>
@@ -150,14 +167,14 @@ const I={
 };
 const pic=v=>v.startsWith('img:')?`<img src="img/${v.slice(4)}.png" alt="">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[v]}</svg>`;
 const P=[
- ['Batería del GT 6 Series','battery','Hasta 21 días','battery','<span class="k">21 días</span> en uso ligero y 12 en uso típico (46 mm). Pregunta: “¿Cada cuánto quiere cargar su reloj?”'],
- ['Pantalla a pleno sol','sun','3.000 nits','sun','AMOLED de 1.47" con <span class="k">3.000 nits</span>: se lee perfecto al sol. Muéstrala junto a la vitrina.'],
- ['Resistencia al agua y polvo','drop','5 ATM + IP69','drop','Sirve para nadar, la lluvia y el polvo. <span class="k">No</span> para sauna ni agua caliente.'],
- ['Argumento para el ciclista','bike','Potencia virtual sin sensores','bike','Mide <span class="k">potencia, cadencia y FTP</span> en la muñeca, sin potenciómetro ni sensor de cadencia.'],
- ['GPS para correr y rodar','pin','Doble banda Sunflower','pin','GPS <span class="k">L1 + L5</span>: ruta precisa entre edificios, con hasta 40 h de GPS y mapas sin conexión.'],
- ['Salud las 24 horas','ecg','Sueño, HRV, SpO2 y estrés','ecg','Haz una <span class="k">medición de estrés o SpO2 en vivo</span> con el reloj en la muñeca del cliente.'],
- ['Lo que suma el GT 6 Pro','img:gt6pro','Titanio, zafiro y ECG','img:gt6pro','Materiales premium y <span class="k">ECG</span>, los mismos del GT 7 Pro. Haz un ECG en vivo.'],
- ['¿Qué hacer con la plata que ahorra?','buds','Ofrecer audífonos FreeBuds','buds','El GT 6 ahorra <span class="k">$350.000</span> y el GT 6 Pro <span class="k">$400.000</span> frente al GT 7: alcanza para unos audífonos FreeBuds y aún le sobra plata.']
+ ['Batería','battery','21 días','battery','<b>Batería:</b> hasta <span class="k">21 días</span> en uso ligero y 12 en uso típico (46 mm). Pregunta: “¿Cada cuánto quiere cargar su reloj?”'],
+ ['Pantalla al sol','sun','3.000 nits','sun','<b>Pantalla:</b> AMOLED de 1.47" con <span class="k">3.000 nits</span>, se lee perfecto al sol. Muéstrala junto a la vitrina.'],
+ ['Agua y polvo','drop','5 ATM + IP69','drop','<b>Resistencia:</b> sirve para nadar, la lluvia y el polvo. <span class="k">No</span> para sauna ni agua caliente.'],
+ ['Ciclismo','bike','Potencia virtual','bike','<b>Ciclismo:</b> mide <span class="k">potencia, cadencia y FTP</span> en la muñeca, sin potenciómetro ni sensor de cadencia.'],
+ ['GPS','pin','Doble banda','pin','<b>GPS:</b> doble banda <span class="k">L1 + L5 Sunflower</span>, ruta precisa entre edificios, hasta 40 h de GPS.'],
+ ['Salud 24/7','ecg','Sueño y SpO2','ecg','<b>Salud:</b> sueño, HRV, SpO2 y estrés. Haz una <span class="k">medición en vivo</span> en la muñeca del cliente.'],
+ ['GT 6 Pro','img:gt6pro','Titanio y ECG','img:gt6pro','<b>GT 6 Pro:</b> titanio, cristal de zafiro y <span class="k">ECG</span>, los mismos del GT 7 Pro. Haz un ECG en vivo.'],
+ ['¿Y el ahorro?','buds','Ofrecer FreeBuds','buds','<b>Con el ahorro:</b> el GT 6 ahorra <span class="k">$350.000</span> y el GT 6 Pro <span class="k">$400.000</span> frente al GT 7. Ofrece unos audífonos FreeBuds: aún le sobra plata.']
 ];
 const N=P.length;
 const $=id=>document.getElementById(id);
@@ -191,8 +208,8 @@ function flip(btn){
   $('pairs').textContent=found+'/'+N;
   const p=P[ca.id];
   if(teams){pts[turn]++;}
-  $('tip').innerHTML=`<b>${p[0]}: ${p[2]}</b><br>${p[4]}`;
-  const ts=$('toast');ts.innerHTML=`<b>${p[2]}</b> · ${p[4]}`;ts.classList.add('show');clearTimeout(ts._t);ts._t=setTimeout(()=>ts.classList.remove('show'),3500);
+  $('tip').innerHTML=p[4];
+  const ts=$('toast');ts.innerHTML=p[4];ts.classList.add('show');clearTimeout(ts._t);ts._t=setTimeout(()=>ts.classList.remove('show'),3500);
   $('log').insertAdjacentHTML('afterbegin',`<li><b>${p[2]}</b> · ${p[0]}${teams?' · Equipo '+'AB'[turn]:''}</li>`);
   paintTeams();
   if(found===N)finish();
