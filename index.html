@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concéntrese GT 6</title>
+<meta name="claude:search" content="Juego de memoria tipo Concéntrese para asesores de venta: se voltean 16 cartas para encontrar 8 parejas de la misma imagen, una con la pista y otra con la respuesta, sobre los beneficios de los relojes WATCH GT 6 y GT 6 Pro. Muestra tiempo, intentos y un consejo de venta en cada pareja, con modo individual o por dos equipos. Diseño en rojo, negro y blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f6,#111);--ink:light-dark(#1a1a1a,#f2f2f2);--mut:light-dark(#5c5c5c,#b5b5b5);--card:light-dark(#fff,#1e1e1e);--line:light-dark(#e2e2e2,#333);--red:#c7000b;--redt:light-dark(#fcecec,#3a1416);--blk:#1a1a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:Montserrat,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+[hidden]{display:none!important}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blk);color:#fff;border-bottom:8px solid var(--red)}
+.hw{max-width:1240px;margin:0 auto;padding:22px 16px 18px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+header h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05}
+header p{margin:6px 0 0;color:#cfcfcf;max-width:60ch}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.modes button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #555;background:transparent;color:#fff;font-weight:600}
+.modes button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+</style>
+<header>
+  <div class="hw">
+    <div>
+      <h1>Concéntrese GT 6</h1>
+      <p>Encuentra las 8 parejas con los beneficios del GT 6 Series: las dos cartas de una pareja tienen la misma imagen, una con la pista y otra con la respuesta. Al acertar, verás un consejo de venta.</p>
+    </div>
+    <div class="modes" role="group" aria-label="Modo de juego">
+      <button id="m1" aria-pressed="true">Individual</button>
+      <button id="m2" aria-pressed="false">2 equipos</button>
+    </div>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 16px;display:flex;gap:8px;align-items:baseline}
+.st b{font-family:Montserrat,Arial,sans-serif;font-size:24px}
+.st span{color:var(--mut);font-size:14px}
+.st.team{border-width:2px}
+.st.team.on{border-color:var(--red);background:var(--redt)}
+.bar .sp{flex:1}
+.btn{min-height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:820px}
+.board .c{width:calc((100% - 42px)/4)}
+@media(max-width:700px){.board{gap:10px}.board .c{width:calc((100% - 20px)/3);aspect-ratio:3/4}.pic{height:38%}.fr{padding:6px;gap:4px}.fr i{font-size:11px}.tx{font-size:14px}.fr.a .tx{font-size:15px}}
+.c{aspect-ratio:4/5;perspective:800px;border:0;padding:0;background:none}
+.in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.c.up .in,.c.ok .in{transform:rotateY(180deg)}
+.fa{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.bk{background:var(--blk);color:#fff;border:3px solid var(--blk);flex-direction:column;gap:4px}
+.bk .f{font-size:clamp(24px,4vw,40px);color:var(--red)}
+.bk small{font-size:12px;color:#bbb;letter-spacing:.02em}
+.c:hover .bk{border-color:var(--red)}
+.fr{transform:rotateY(180deg);background:var(--card);border:2px solid var(--line);font-size:clamp(13px,1.45vw,16px);line-height:1.25;font-weight:600;flex-direction:column;gap:6px}
+.fr i{font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}
+.pic{display:flex;align-items:center;justify-content:center;width:100%;height:46%;flex:none}
+.pic img{max-width:92%;max-height:100%;object-fit:contain}
+.pic svg{width:58%;height:auto;max-height:100%;color:var(--ink)}
+.fr.a .pic svg{color:var(--red)}
+.tx{font-size:clamp(14px,1.9vw,19px);line-height:1.2}
+.fr.a .tx{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(16px,2.4vw,26px)}
+.fr.a{background:var(--redt);border-color:#f3c4c6}
+.fr.a i{color:var(--red)}
+.c.ok .fr{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.c.ok{cursor:default}
+.c.no .fr{animation:sh .35s}
+@keyframes sh{25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:sticky;top:16px}
+@media(max-width:900px){aside{position:static}}
+aside h2{margin:0 0 6px;font-size:20px}
+#tip{min-height:110px;font-size:16px}
+#tip .k{color:var(--red);font-weight:700}
+#log{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line);max-height:330px;overflow:auto}
+#log li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+#log li b{color:var(--red)}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+#toast{position:fixed;left:12px;right:12px;bottom:12px;background:var(--blk);color:#fff;border-left:0;border-top:5px solid var(--red);border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;z-index:5}
+#toast.show{opacity:1;transform:none}
+#toast .k{color:#ff4a52;font-weight:700}
+@media(min-width:901px){#toast{display:none}}
+</style>
+<main>
+  <div class="bar">
+    <div class="st" id="sTime"><b id="time">0:00</b><span>tiempo</span></div>
+    <div class="st" id="sMoves"><b id="moves">0</b><span>intentos</span></div>
+    <div class="st"><b id="pairs">0/8</b><span>parejas</span></div>
+    <div class="st team" id="tA" hidden><b id="ptsA">0</b><span>Equipo A</span></div>
+    <div class="st team" id="tB" hidden><b id="ptsB">0</b><span>Equipo B</span></div>
+    <div class="sp"></div>
+    <button class="btn" id="restart">Nuevo juego</button>
+  </div>
+  <div class="wrap">
+    <div class="board" id="board" aria-label="Tablero de cartas"></div>
+    <aside aria-live="polite">
+      <h2>Consejo de venta</h2>
+      <div id="tip">Encuentra tu primera pareja para ver el consejo.</div>
+      <ul id="log"></ul>
+      <p class="note">Precios de referencia al 14-dic-2026: GT 6 $749.900 · GT 6 Pro $999.900 · GT 7 $1.099.900 · GT 7 Pro $1.399.900. El cliente ahorra $350.000 con el GT 6 y $400.000 con el GT 6 Pro. Validar en el punto de venta.</p>
+    </aside>
+  </div>
+</main>
+<div id="toast" aria-hidden="true"></div>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dh{background:var(--blk);color:#fff;padding:22px 24px;border-bottom:6px solid var(--red)}
+.dh h2{margin:0;font-size:30px;line-height:1.1}
+.db{padding:20px 24px 24px}
+.stars{font-size:40px;color:var(--red);letter-spacing:6px;margin:0 0 8px}
+.db p{margin:0 0 12px}
+.db .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+<dialog id="end">
+  <div class="dh"><h2 id="endT">¡Tablero completo!</h2></div>
+  <div class="db">
+    <p class="stars" id="stars" aria-hidden="true"></p>
+    <p id="endS"></p>
+    <p>Recuerda: con el GT 6 o GT 6 Pro, el cliente ahorra hasta $400.000 y puede llevarse unos audífonos FreeBuds.</p>
+    <div class="row"><button class="btn" id="again">Jugar otra vez</button><button class="btn ghost" id="close">Ver tablero</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+const I={
+ battery:'<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M5.5 10v4M8.5 10v4M11.5 10v4M14.5 10v4"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ drop:'<path d="M12 2.7s-6.5 7.3-6.5 11.8a6.5 6.5 0 0 0 13 0C18.5 10 12 2.7 12 2.7z"/>',
+ bike:'<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-8h6l3 8M9.5 9l3.5 8M14 6h3"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ ecg:'<path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M5 12h3l2-3 3 6 2-3h4"/>',
+ buds:'<circle cx="7.5" cy="7.5" r="3.5"/><path d="M6 10.7V19a1.5 1.5 0 0 0 3 0v-8.3"/><circle cx="16.5" cy="7.5" r="3.5"/><path d="M15 10.7V19a1.5 1.5 0 0 0 3 0v-8.3"/><circle cx="7.5" cy="7.5" r="1"/><circle cx="16.5" cy="7.5" r="1"/>'
+};
+const pic=v=>v.startsWith('img:')?`<img src="img/${v.slice(4)}.png" alt="">`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[v]}</svg>`;
+const P=[
+ ['Batería del GT 6 Series','battery','Hasta 21 días','battery','<span class="k">21 días</span> en uso ligero y 12 en uso típico (46 mm). Pregunta: “¿Cada cuánto quiere cargar su reloj?”'],
+ ['Pantalla a pleno sol','sun','3.000 nits','sun','AMOLED de 1.47" con <span class="k">3.000 nits</span>: se lee perfecto al sol. Muéstrala junto a la vitrina.'],
+ ['Resistencia al agua y polvo','drop','5 ATM + IP69','drop','Sirve para nadar, la lluvia y el polvo. <span class="k">No</span> para sauna ni agua caliente.'],
+ ['Argumento para el ciclista','bike','Potencia virtual sin sensores','bike','Mide <span class="k">potencia, cadencia y FTP</span> en la muñeca, sin potenciómetro ni sensor de cadencia.'],
+ ['GPS para correr y rodar','pin','Doble banda Sunflower','pin','GPS <span class="k">L1 + L5</span>: ruta precisa entre edificios, con hasta 40 h de GPS y mapas sin conexión.'],
+ ['Salud las 24 horas','ecg','Sueño, HRV, SpO2 y estrés','ecg','Haz una <span class="k">medición de estrés o SpO2 en vivo</span> con el reloj en la muñeca del cliente.'],
+ ['Lo que suma el GT 6 Pro','img:gt6pro','Titanio, zafiro y ECG','img:gt6pro','Materiales premium y <span class="k">ECG</span>, los mismos del GT 7 Pro. Haz un ECG en vivo.'],
+ ['¿Qué hacer con la plata que ahorra?','buds','Ofrecer audífonos FreeBuds','buds','El GT 6 ahorra <span class="k">$350.000</span> y el GT 6 Pro <span class="k">$400.000</span> frente al GT 7: alcanza para unos audífonos FreeBuds y aún le sobra plata.']
+];
+const N=P.length;
+const $=id=>document.getElementById(id);
+const board=$('board');
+let cards=[],open=[],lock=false,moves=0,found=0,t0=0,tick=null,teams=false,turn=0,pts=[0,0];
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function startClock(){if(tick)return;t0=Date.now();tick=setInterval(()=>{$('time').textContent=fmt(Math.floor((Date.now()-t0)/1000))},500)}
+function stopClock(){clearInterval(tick);tick=null}
+function paintTeams(){$('tA').hidden=$('tB').hidden=!teams;$('sTime').hidden=$('sMoves').hidden=teams;$('ptsA').textContent=pts[0];$('ptsB').textContent=pts[1];$('tA').classList.toggle('on',teams&&turn===0);$('tB').classList.toggle('on',teams&&turn===1)}
+function deal(){
+ stopClock();open=[];lock=false;moves=0;found=0;turn=0;pts=[0,0];
+ $('time').textContent='0:00';$('moves').textContent='0';$('pairs').textContent='0/'+N;
+ $('tip').innerHTML=teams?'Empieza el <span class="k">Equipo A</span>. Si acierta, sigue jugando; si falla, pasa el turno.':'Encuentra tu primera pareja para ver el consejo.';
+ $('log').innerHTML='';
+ cards=shuffle(P.flatMap((p,i)=>[{id:i,t:p[0],v:p[1],k:'q'},{id:i,t:p[2],v:p[3],k:'a'}]));
+ board.innerHTML=cards.map((c,n)=>`<button class="c" data-n="${n}" aria-label="Carta ${n+1}, boca abajo"><div class="in"><div class="fa bk"><span class="f">GT 6</span><small>HUAWEI</small></div><div class="fa fr ${c.k}"><i>${c.k==='q'?'Pista':'Respuesta'}</i><span class="pic">${pic(c.v)}</span><span class="tx">${c.t}</span></div></div></button>`).join('');
+ paintTeams();
+}
+function flip(btn){
+ const n=+btn.dataset.n,c=cards[n];
+ if(lock||btn.classList.contains('up')||btn.classList.contains('ok'))return;
+ if(!teams)startClock();
+ btn.classList.add('up');btn.setAttribute('aria-label',(c.k==='q'?'Pista: ':'Respuesta: ')+c.t);
+ open.push(btn);
+ if(open.length<2)return;
+ moves++;$('moves').textContent=moves;
+ const [a,b]=open,ca=cards[+a.dataset.n],cb=cards[+b.dataset.n];
+ if(ca.id===cb.id&&ca.k!==cb.k){
+  a.classList.add('ok');b.classList.add('ok');open=[];found++;
+  $('pairs').textContent=found+'/'+N;
+  const p=P[ca.id];
+  if(teams){pts[turn]++;}
+  $('tip').innerHTML=`<b>${p[0]}: ${p[2]}</b><br>${p[4]}`;
+  const ts=$('toast');ts.innerHTML=`<b>${p[2]}</b> · ${p[4]}`;ts.classList.add('show');clearTimeout(ts._t);ts._t=setTimeout(()=>ts.classList.remove('show'),3500);
+  $('log').insertAdjacentHTML('afterbegin',`<li><b>${p[2]}</b> · ${p[0]}${teams?' · Equipo '+'AB'[turn]:''}</li>`);
+  paintTeams();
+  if(found===N)finish();
+ }else{
+  lock=true;a.classList.add('no');b.classList.add('no');
+  setTimeout(()=>{for(const x of [a,b]){x.classList.remove('up','no');x.setAttribute('aria-label','Carta '+(+x.dataset.n+1)+', boca abajo')}open=[];lock=false;if(teams){turn=1-turn;paintTeams();$('tip').innerHTML='Turno del <span class="k">Equipo '+'AB'[turn]+'</span>.'}},1000);
+ }
+}
+function finish(){
+ stopClock();
+ const secs=Math.floor((Date.now()-t0)/1000);
+ if(teams){
+  $('endT').textContent=pts[0]===pts[1]?'¡Empate!':'¡Gana el Equipo '+(pts[0]>pts[1]?'A':'B')+'!';
+  $('stars').textContent='';
+  $('endS').textContent='Equipo A: '+pts[0]+' parejas · Equipo B: '+pts[1]+' parejas.';
+ }else{
+  const s=moves<=12?3:moves<=18?2:1;
+  $('endT').textContent='¡Tablero completo!';
+  $('stars').textContent='★'.repeat(s)+'☆'.repeat(3-s);
+  let best=null;try{best=+localStorage.getItem('gt6-best-8')||null;if(!best||moves<best){localStorage.setItem('gt6-best-8',moves)}}catch(e){}
+  $('endS').textContent='Lo lograste en '+moves+' intentos y '+fmt(secs)+'. '+(best&&best<moves?'Tu mejor marca: '+best+' intentos.':'¡Es tu mejor marca!');
+ }
+ setTimeout(()=>{try{$('end').showModal()}catch(e){}},500);
+}
+board.addEventListener('click',e=>{const b=e.target.closest('.c');if(b)flip(b)});
+$('restart').addEventListener('click',deal);
+$('again').addEventListener('click',()=>{$('end').close();deal()});
+$('close').addEventListener('click',()=>$('end').close());
+function setMode(t){teams=t;$('m1').setAttribute('aria-pressed',!t);$('m2').setAttribute('aria-pressed',t);deal()}
+$('m1').addEventListener('click',()=>setMode(false));
+$('m2').addEventListener('click',()=>setMode(true));
+deal();
+}
+</script>
+</body>
+</html>
